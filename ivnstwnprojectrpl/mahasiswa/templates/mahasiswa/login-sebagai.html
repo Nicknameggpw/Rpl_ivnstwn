@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Datang</title>
+    <link rel="stylesheet" href="{% static 'mahasiswa/css/style.css' %}">
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(180deg, #e7f1ff, #cfdcff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            animation: fadeBg 2s ease-in-out; /* animasi background lembut */
+        }
+
+        /* === ANIMASI MASUK === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeBg {
+            from { background: #cfdcff; }
+            to { background: linear-gradient(180deg, #e7f1ff, #cfdcff); }
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease forwards; /* animasi saat masuk */
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 30px;
+        }
+
+        p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Animasi tombol muncul berurutan */
+        .btn-mahasiswa {
+            background: linear-gradient(90deg, #2563eb, #1e40af);
+            animation-delay: 0.4s;
+        }
+
+        .btn-admin {
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            animation-delay: 0.6s;
+        }
+
+        .btn-mahasiswa:hover {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            transform: scale(1.05);
+        }
+
+        .btn-admin:hover {
+            background: linear-gradient(90deg, #15803d, #4ade80);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Selamat Datang di Praktikum RPL</h1>
+        <p>Pilih login sebagai:</p>
+        <a href="/mahasiswa/" class="btn btn-mahasiswa">🎓 Kelola Data Mahasiswa</a>
+        <a href="/admin/" class="btn btn-admin">🛠️ Admin</a>
+    </div>
+</body>
+</html>

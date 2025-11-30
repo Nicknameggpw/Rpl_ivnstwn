@@ -1,0 +1,15 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="hero-content">
+     <img src="{% static 'mahasiswa/img/logo.png' %}" alt="Logo Ivan" class="hero-logo">
+    <h2 class="hero-title">Selamat Datang di <span>Praktikum RPL</span></h2>
+    <p class="hero-desc">
+      Kelola data mahasiswa dengan tampilan modern dan interaktif menggunakan Django Framework.
+    </p>
+    <a href="{% url 'daftar_mahasiswa' %}" class="hero-btn">🚀 Mulai Sekarang</a>
+  </div>
+</section>
+{% endblock %}

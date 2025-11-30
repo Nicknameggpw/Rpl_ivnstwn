@@ -1,0 +1,67 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+{% block content %}
+<div class="p-10 bg-gradient-to-br from-blue-50 to-blue-100 min-h-screen">
+
+  <!-- Hero Section -->
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-extrabold text-gray-800 mb-2">🎓 Daftar Mahasiswa</h1>
+    <p class="text-gray-600 text-lg">Manajemen Data Mahasiswa dengan Tampilan Modern dan Elegan</p>
+  </div>
+
+  <!-- Tombol Tambah -->
+  <div class="flex justify-end mb-6">
+    <a href="{% url 'tambah_mahasiswa' %}" 
+       class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 
+              text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-all">
+      ➕ Tambah Mahasiswa
+    </a>
+  </div>
+
+  <!-- Tabel Data -->
+  <div class="overflow-x-auto bg-white rounded-xl shadow-lg border border-gray-200">
+    <table class="min-w-full text-left">
+      <thead class="bg-blue-700 text-white">
+        <tr>
+          <th class="py-3 px-6">NIM</th>
+          <th class="py-3 px-6">Nama</th>
+          <th class="py-3 px-6">Program Studi</th>
+          <th class="py-3 px-6 text-center">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mhs in mahasiswas %}
+        <tr class="border-b hover:bg-blue-50 transition-all">
+          <td class="py-3 px-6 font-medium text-gray-700">{{ mhs.nim }}</td>
+          <td class="py-3 px-6">{{ mhs.nama }}</td>
+          <td class="py-3 px-6 text-gray-600">{{ mhs.programstudi }}</td>
+         <td class="py-3 px-6 text-center">
+  <div class="flex justify-center items-center space-x-3">
+    <a href="{% url 'edit_mahasiswa' mhs.id %}" 
+       class="bg-yellow-500 hover:bg-yellow-600 text-white font-medium px-4 py-1 rounded-lg shadow-sm transition-all">
+      ✏️ Edit
+    </a>
+    <a href="{% url 'hapus_mahasiswa' mhs.id %}" 
+       class="bg-red-500 hover:bg-red-600 text-white font-medium px-4 py-1 rounded-lg shadow-sm transition-all"
+       onclick="return confirm('Yakin mau hapus data {{ mhs.nama }}?')">
+      🗑️ Hapus
+    </a>
+  </div>
+</td>
+
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center py-6 text-gray-500 italic">Belum ada data mahasiswa 😔</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div class="text-center text-gray-500 mt-8 text-sm">
+    © 2025 – Praktikum CRUD Mahasiswa | Django Project
+  </div>
+
+</div>
+{% endblock %}

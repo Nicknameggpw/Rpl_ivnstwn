@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RPL Django{% endblock %}</title>
+
+  <!-- Favicon (optional) -->
+  <link rel="icon" href="{% static 'mahasiswa/img/logo.png' %}" type="image/png">
+
+  <!-- CSS utama -->
+  <link rel="stylesheet" href="{% static 'mahasiswa/css/style.css' %}">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body>
+  <!-- === NAVBAR / HEADER === -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <h1>📘 Praktikum RPL – Django</h1>
+    </div>
+    <div class="navbar-right">
+      <a href="{% url 'home' %}">🏠 Home</a>
+      <a href="{% url 'logout' %}">🚶‍♂️🚪 Logout</a>
+    </div>
+  </nav>
+
+  <!-- === MAIN CONTENT === -->
+  <main class="main-content fade-in">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- === FOOTER === -->
+  <footer class="footer">
+    <p>© 2025 – Praktikum CRUD Mahasiswa | <span style="color:#3b82f6;">Django Project</span></p>
+  </footer>
+
+  <!-- JS -->
+  <script src="{% static 'mahasiswa/js/main.js' %}"></script>
+</body>
+</html>
